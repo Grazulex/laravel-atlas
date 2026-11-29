@@ -323,7 +323,7 @@ the directories models are read from (default: `app/Models` and `app`).
 
 ### Available Component Types
 
-Laravel Atlas can analyze **17 component types**:
+Laravel Atlas can analyze **18 component types**:
 
 - **models** - Eloquent models with relationships, observers, and factories
 - **routes** - Application routes with middleware and controllers  
@@ -342,6 +342,7 @@ Laravel Atlas can analyze **17 component types**:
 - **listeners** - Event listener classes with their handlers and the events they listen to
 - **observers** - Model observer classes with their lifecycle hooks and the models they observe
 - **schedules** - Scheduled tasks (`Schedule::command/job/call/exec`) with their frequency and target
+- **channels** - Broadcast channels (`Broadcast::channel()`) linked to the events broadcasting on them
 
 ## 📊 Export Formats
 
@@ -656,7 +657,7 @@ All documentation, examples, and advanced usage guides have been moved to our co
 
 - **[📖 Home](https://github.com/Grazulex/laravel-atlas/wiki)** - Wiki homepage with navigation
 - **[🎯 Getting Started](https://github.com/Grazulex/laravel-atlas/wiki/Getting-Started)** - Installation and basic usage
-- **[🗺️ Component Types](https://github.com/Grazulex/laravel-atlas/wiki/Component-Types)** - All 16 supported component types
+- **[🗺️ Component Types](https://github.com/Grazulex/laravel-atlas/wiki/Component-Types)** - All 18 supported component types
 - **[📊 Export Formats](https://github.com/Grazulex/laravel-atlas/wiki/Export-Formats)** - HTML, JSON, Blade and PDF export details
 - **[🧪 Architecture Testing](https://github.com/Grazulex/laravel-atlas/wiki/Architecture-Testing)** - Testing and validation guide
 - **[⚙️ Configuration](https://github.com/Grazulex/laravel-atlas/wiki/Configuration)** - Complete configuration options

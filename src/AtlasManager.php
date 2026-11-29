@@ -7,6 +7,7 @@ namespace LaravelAtlas;
 use InvalidArgumentException;
 use LaravelAtlas\Contracts\ComponentMapper;
 use LaravelAtlas\Mappers\ActionMapper;
+use LaravelAtlas\Mappers\ChannelMapper;
 use LaravelAtlas\Mappers\CommandMapper;
 use LaravelAtlas\Mappers\ControllerMapper;
 use LaravelAtlas\Mappers\EventMapper;
@@ -51,6 +52,7 @@ class AtlasManager
         $this->registry->register(new ListenerMapper);
         $this->registry->register(new ObserverMapper);
         $this->registry->register(new ScheduleMapper);
+        $this->registry->register(new ChannelMapper);
     }
 
     /**
