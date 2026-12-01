@@ -50,7 +50,7 @@ class AtlasExportManager
             'middlewares', 'form_requests', 'events', 'controllers',
             'resources', 'jobs', 'actions', 'policies', 'rules',
             'listeners', 'observers', 'schedules', 'channels',
-            'livewire', 'inertia',
+            'livewire', 'inertia', 'schema',
         ];
         $allData = [];
 

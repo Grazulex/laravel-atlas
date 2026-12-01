@@ -25,6 +25,7 @@ use LaravelAtlas\Mappers\ResourceMapper;
 use LaravelAtlas\Mappers\RouteMapper;
 use LaravelAtlas\Mappers\RuleMapper;
 use LaravelAtlas\Mappers\ScheduleMapper;
+use LaravelAtlas\Mappers\SchemaMapper;
 use LaravelAtlas\Mappers\ServiceMapper;
 use LaravelAtlas\Registry\MapperRegistry;
 
@@ -57,6 +58,7 @@ class AtlasManager
         $this->registry->register(new ChannelMapper);
         $this->registry->register(new LivewireMapper);
         $this->registry->register(new InertiaMapper);
+        $this->registry->register(new SchemaMapper);
     }
 
     /**

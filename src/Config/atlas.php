@@ -109,6 +109,10 @@ return [
             // Default: app_path('Events')
             // Add custom event paths here
         ],
+        'migrations' => [
+            // Default: database_path('migrations') and the paths registered
+            // with loadMigrationsFrom(). Read by the `schema` scan.
+        ],
     ],
 
     /*

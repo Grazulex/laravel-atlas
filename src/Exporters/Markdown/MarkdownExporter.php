@@ -32,13 +32,47 @@ class MarkdownExporter implements AtlasExporter
             }
         }
 
+        $diagrams = $this->diagrams($data);
+
         foreach ($sections as $type => $section) {
-            foreach ($this->renderSection($type, $section) as $line) {
+            $sectionLines = $this->renderSection($type, $section);
+
+            if (isset($diagrams[$type])) {
+                // Right after the section heading and its blank line.
+                array_splice($sectionLines, 2, 0, ['```mermaid', $diagrams[$type], '```', '']);
+            }
+
+            foreach ($sectionLines as $line) {
                 $lines[] = $line;
             }
         }
 
         return rtrim(implode("\n", $lines)) . "\n";
+    }
+
+    /**
+     * Mermaid diagrams shipped with the payloads (`mermaid` key), by type.
+     *
+     * @param  array<string, mixed>  $data
+     *
+     * @return array<string, string>
+     */
+    protected function diagrams(array $data): array
+    {
+        if (isset($data['type']) && is_string($data['type']) && isset($data['data'])) {
+            $data = [$data['type'] => $data];
+        }
+
+        $diagrams = [];
+
+        foreach ($data as $type => $payload) {
+            if (is_string($type) && is_array($payload) && isset($payload['mermaid']) && is_string($payload['mermaid']) && str_contains(trim($payload['mermaid']), "\n")) {
+                // A diagram made of its header only has nothing to show.
+                $diagrams[$type] = $payload['mermaid'];
+            }
+        }
+
+        return $diagrams;
     }
 
     /**
