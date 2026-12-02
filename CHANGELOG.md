@@ -17,6 +17,17 @@ All notable changes to this project will be documented in this file.
 
 - **mappers:** in the events, listeners, observers and models mappers, classes autoloaded outside the app's `composer.json` PSR-4 roots (modules, packages) are now resolved from the file's namespace
 
+## [2.8.0](https://github.com/Grazulex/laravel-atlas/releases/tag/v2.8.0) (2026-12-02)
+
+### Security
+
+- Exports are written to `atlas.generation.output_path` (`storage/atlas`, or `ATLAS_OUTPUT_PATH`) by default instead of `public/atlas`, and the command warns when the output is inside `public/`. See [GHSA-6w7j-7q22-7m5r](https://github.com/Grazulex/laravel-atlas/security/advisories/GHSA-6w7j-7q22-7m5r).
+- Credentials in scheduled command lines are masked (`********`) in the schedule map.
+
+### Upgrade notes
+
+- Delete `public/atlas/` from servers and repositories and rotate any credentials that were exported.
+
 ## [2.1.0](https://github.com/Grazulex/laravel-atlas/releases/tag/v2.1.0) (2026-10-08)
 
 ### Changed
