@@ -343,7 +343,7 @@ Laravel Atlas can analyze **18 component types**:
 - **rules** - Custom validation rule classes
 - **listeners** - Event listener classes with their handlers and the events they listen to
 - **observers** - Model observer classes with their lifecycle hooks and the models they observe
-- **schedules** - Scheduled tasks (`Schedule::command/job/call/exec`) with their frequency and target
+- **schedules** - Scheduled tasks (`Schedule::command/job/call/exec`) with their frequency and target (credentials found in command lines — `--password=…`, `--token …`, `TOKEN=…`, `-p…` for the MySQL clients, `user:password@` in URLs — are masked)
 - **channels** - Broadcast channels (`Broadcast::channel()`) linked to the events broadcasting on them
 
 ## 📊 Export Formats
