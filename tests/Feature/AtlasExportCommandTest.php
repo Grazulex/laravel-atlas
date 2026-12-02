@@ -17,7 +17,7 @@ it('can export all components with type all', function (): void {
         ->expectsOutput('🔍 Exporting all components as html...')
         ->assertSuccessful();
 
-    $exportFile = $this->app->publicPath('atlas/export.html');
+    $exportFile = $this->app->storagePath('atlas/export.html');
 
     expect($exportFile)->toBeFile();
 
@@ -33,7 +33,7 @@ it('can export all components without type option', function (): void {
         ->expectsOutput('🔍 Exporting all components as html...')
         ->assertSuccessful();
 
-    $exportFile = $this->app->publicPath('atlas/export.html');
+    $exportFile = $this->app->storagePath('atlas/export.html');
 
     expect($exportFile)->toBeFile();
 
@@ -50,7 +50,7 @@ it('can export a specific component type', function (): void {
         ->expectsOutput('🔍 Exporting models as html...')
         ->assertSuccessful();
 
-    $exportFile = $this->app->publicPath('atlas/models.html');
+    $exportFile = $this->app->storagePath('atlas/models.html');
 
     expect($exportFile)->toBeFile();
 
@@ -67,7 +67,7 @@ it('supports different export formats', function (): void {
         ->expectsOutput('🔍 Exporting all components as json...')
         ->assertSuccessful();
 
-    $jsonFile = $this->app->publicPath('atlas/export.json');
+    $jsonFile = $this->app->storagePath('atlas/export.json');
 
     expect($jsonFile)->toBeFile();
 

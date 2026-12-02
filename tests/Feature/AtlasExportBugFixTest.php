@@ -20,7 +20,7 @@ it('type all parameter does not cause mapper error', function (): void {
         ->expectsOutput('🔍 Exporting all components as html...')
         ->assertSuccessful();
 
-    $exportFile = $this->app->publicPath('atlas/export.html');
+    $exportFile = $this->app->storagePath('atlas/export.html');
 
     expect($exportFile)->toBeFile()
         ->and(filesize($exportFile))->toBeGreaterThan(0);

@@ -10,7 +10,7 @@ use Throwable;
 
 class AtlasExportCommand extends Command
 {
-    protected $signature = 'atlas:export {--type= : Filter to a specific component type (models, routes, etc.) or "all" for all components} {--format=html : Export format (html, json, markdown, pdf, blade)} {--output= : Output file path}';
+    protected $signature = 'atlas:export {--type= : Filter to a specific component type (models, routes, etc.) or "all" for all components} {--format=html : Export format (html, json, markdown, pdf, blade)} {--output= : Output file path (default: the atlas.generation.output_path directory, storage/atlas)}';
 
     protected $description = 'Export all components or filter to a specific type to a chosen format (HTML, JSON, Markdown, PDF, Blade)';
 
@@ -19,11 +19,11 @@ class AtlasExportCommand extends Command
         $type = $this->option('type');
         $format = $this->option('format') ?? 'html';
 
-        $output = $this->option('output') ?? ($format === 'blade' ? resource_path('views/atlas/export.blade.php') : public_path('atlas/export.' . $this->extensionFor($format)));
+        $output = $this->option('output') ?? ($format === 'blade' ? resource_path('views/atlas/export.blade.php') : $this->defaultOutputPath('export.' . $this->extensionFor($format)));
 
         if ($type && $type !== 'all') {
             $this->info("🔍 Exporting {$type} as {$format}...");
-            $output = $this->option('output') ?? ($format === 'blade' ? resource_path("views/atlas/{$type}.blade.php") : public_path("atlas/{$type}." . $this->extensionFor($format)));
+            $output = $this->option('output') ?? ($format === 'blade' ? resource_path("views/atlas/{$type}.blade.php") : $this->defaultOutputPath("{$type}." . $this->extensionFor($format)));
         } else {
             $this->info("🔍 Exporting all components as {$format}...");
         }
@@ -47,6 +47,10 @@ class AtlasExportCommand extends Command
 
         $this->info("✅ Exported to: {$output}");
 
+        if ($this->isPubliclyServed($output)) {
+            $this->warn('⚠️  This file is inside the public directory: anyone who can reach the application can download it.');
+        }
+
         return self::SUCCESS;
     }
 
@@ -56,6 +60,34 @@ class AtlasExportCommand extends Command
             'markdown' => 'md',
             default => $format,
         };
+    }
+
+    /**
+     * Default location of an export: the configured output directory
+     * (`atlas.generation.output_path`, storage/atlas by default), which
+     * is not served by the web server.
+     */
+    protected function defaultOutputPath(string $filename): string
+    {
+        $directory = config('atlas.generation.output_path');
+
+        if (! is_string($directory) || $directory === '') {
+            $directory = storage_path('atlas');
+        }
+
+        return rtrim($directory, '/\\') . DIRECTORY_SEPARATOR . $filename;
+    }
+
+    protected function isPubliclyServed(string $path): bool
+    {
+        $public = realpath(public_path());
+        $file = realpath($path);
+
+        if ($public === false || $file === false) {
+            return false;
+        }
+
+        return str_starts_with($file, rtrim($public, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR);
     }
 
     protected function ensureDirectory(string $dir): void
