@@ -54,7 +54,7 @@ it('uses the .md extension for the default markdown output path', function (): v
         '--format' => 'markdown',
     ])->assertSuccessful();
 
-    $exportFile = $this->app->publicPath('atlas/models.md');
+    $exportFile = $this->app->storagePath('atlas/models.md');
 
     expect($exportFile)->toBeFile();
 

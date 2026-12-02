@@ -12,6 +12,7 @@ use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use LaravelAtlas\Contracts\ComponentMapper;
+use LaravelAtlas\Support\CommandLineRedactor;
 use LaravelAtlas\Support\ScanOptions;
 use ReflectionFunction;
 use ReflectionProperty;
@@ -146,7 +147,8 @@ class ScheduleMapper implements ComponentMapper
             return $this->describeCallback($event);
         }
 
-        $command = (string) $event->command;
+        // Command lines are built at runtime: mask the credentials they carry.
+        $command = CommandLineRedactor::redact((string) $event->command);
         $artisan = Application::artisanBinary();
 
         $position = $artisan !== '' ? strpos($command, $artisan) : false;

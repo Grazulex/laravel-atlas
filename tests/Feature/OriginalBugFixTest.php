@@ -20,7 +20,7 @@ it('original bug is fixed', function (): void {
         ->assertSuccessful();
 
     // Clean up
-    $exportFile = $this->app->publicPath('atlas/export.html');
+    $exportFile = $this->app->storagePath('atlas/export.html');
     if (file_exists($exportFile)) {
         unlink($exportFile);
     }

@@ -94,7 +94,9 @@ php artisan vendor:publish --tag=atlas-config
 php artisan atlas:export
 ```
 
-This creates an HTML output showing all discovered components in your application.
+This creates an HTML output showing all discovered components in your application, in `storage/atlas/export.html` (directory set by `atlas.generation.output_path`).
+
+> ⚠️ The map lists every route, middleware, model, table and file path of your application, and the schedule entries as they are resolved at runtime. Keep exports out of `public/` (anything there can be downloaded by anyone who reaches the application) and serve them behind authentication if you need them online.
 
 ### 2. Generate Specific Component Maps
 
@@ -341,7 +343,7 @@ Laravel Atlas can analyze **18 component types**:
 - **rules** - Custom validation rule classes
 - **listeners** - Event listener classes with their handlers and the events they listen to
 - **observers** - Model observer classes with their lifecycle hooks and the models they observe
-- **schedules** - Scheduled tasks (`Schedule::command/job/call/exec`) with their frequency and target
+- **schedules** - Scheduled tasks (`Schedule::command/job/call/exec`) with their frequency and target (credentials found in command lines — `--password=…`, `--token …`, `TOKEN=…`, `-p…` for the MySQL clients, `user:password@` in URLs — are masked)
 - **channels** - Broadcast channels (`Broadcast::channel()`) linked to the events broadcasting on them
 
 ## 📊 Export Formats
@@ -356,7 +358,7 @@ php artisan atlas:export --format=json --output=storage/atlas/map.json
 php artisan atlas:export --format=markdown --output=docs/atlas/map.md
 
 # Interactive HTML maps with full component visualization
-php artisan atlas:export --format=html --output=public/atlas/map.html
+php artisan atlas:export --format=html --output=storage/atlas/map.html
 
 # PDF reports for documentation and presentations  
 php artisan atlas:export --format=pdf --output=storage/atlas/architecture.pdf
@@ -398,13 +400,13 @@ The HTML/Blade export format provides an **interactive, responsive dashboard** w
 **Example HTML Generation:**
 ```bash
 # Generate interactive HTML dashboard
-php artisan atlas:export --format=html --output=public/docs/architecture.html
+php artisan atlas:export --format=html --output=docs/atlas/architecture.html
 
 # Generate component-specific HTML reports
-php artisan atlas:export --type=models --format=html --output=public/docs/models.html
-php artisan atlas:export --type=routes --format=html --output=public/docs/routes.html
-php artisan atlas:export --type=events --format=html --output=public/docs/events.html
-php artisan atlas:export --type=controllers --format=html --output=public/docs/controllers.html
+php artisan atlas:export --type=models --format=html --output=docs/atlas/models.html
+php artisan atlas:export --type=routes --format=html --output=docs/atlas/routes.html
+php artisan atlas:export --type=events --format=html --output=docs/atlas/events.html
+php artisan atlas:export --type=controllers --format=html --output=docs/atlas/controllers.html
 ```
 
 **Example Blade Generation:**
@@ -722,14 +724,14 @@ file_put_contents('reports/architecture-presentation.pdf', $pdfReport);
 
 // Generate JSON reports for API consumption
 $jsonData = Atlas::export('routes', 'json');
-file_put_contents('public/api/routes.json', $jsonData);
+file_put_contents('reports/routes.json', $jsonData);
 
 // Generate interactive HTML reports for specific components
 $servicesHtml = Atlas::export('services', 'html');
-file_put_contents('public/docs/services.html', $servicesHtml);
+file_put_contents('reports/services.html', $servicesHtml);
 
 $notificationsHtml = Atlas::export('notifications', 'html');
-file_put_contents('public/docs/notifications.html', $notificationsHtml);
+file_put_contents('reports/notifications.html', $notificationsHtml);
 
 // Create complete documentation suite
 $components = ['models', 'routes', 'commands', 'services', 'notifications', 'middlewares', 
@@ -738,7 +740,7 @@ $components = ['models', 'routes', 'commands', 'services', 'notifications', 'mid
 foreach ($components as $component) {
     // Interactive HTML reports
     $html = Atlas::export($component, 'html');
-    file_put_contents("public/atlas/{$component}.html", $html);
+    file_put_contents("reports/atlas/{$component}.html", $html);
     
     // API-friendly JSON exports
     $json = Atlas::export($component, 'json');
