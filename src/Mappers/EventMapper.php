@@ -239,13 +239,7 @@ class EventMapper implements ComponentMapper
 
     protected function isBroadcastable(ReflectionClass $reflection): bool
     {
-        foreach ($reflection->getInterfaceNames() as $interface) {
-            if (str_contains($interface, 'ShouldBroadcast')) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($reflection->getInterfaceNames(), fn (string $interface): bool => str_contains($interface, 'ShouldBroadcast'));
     }
 
     /**
@@ -371,14 +365,7 @@ class EventMapper implements ComponentMapper
         // Also scan listener files for handle() method type hints
         $listenersFromHandleMethod = $this->findListenersFromHandleMethod($eventClass);
         foreach ($listenersFromHandleMethod as $listenerClass) {
-            // Avoid duplicates
-            $exists = false;
-            foreach ($listeners as $listener) {
-                if ($listener['class'] === $listenerClass) {
-                    $exists = true;
-                    break;
-                }
-            }
+            $exists = array_any($listeners, fn (array $listener): bool => $listener['class'] === $listenerClass);
             if (! $exists) {
                 $listeners[] = [
                     'class' => $listenerClass,
@@ -603,13 +590,7 @@ class EventMapper implements ComponentMapper
 
         // Handle union types (e.g., EventA|EventB)
         if ($type instanceof ReflectionUnionType) {
-            foreach ($type->getTypes() as $unionType) {
-                if ($this->typeMatchesEvent($unionType, $eventClass)) {
-                    return true;
-                }
-            }
-
-            return false;
+            return array_any($type->getTypes(), fn (ReflectionNamedType|ReflectionIntersectionType $unionType): bool => $this->typeMatchesEvent($unionType, $eventClass));
         }
 
         // Handle named types (including nullable)
