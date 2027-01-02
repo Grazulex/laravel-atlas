@@ -258,16 +258,7 @@ class LivewireMapper implements ComponentMapper
             if ($property->isStatic() || $this->isFramework($property->getDeclaringClass()->getName())) {
                 continue;
             }
-
-            $model = null;
-
-            foreach (SourceParser::classNamesOf($property->getType()) as $type) {
-                if (SourceParser::isModel($type)) {
-                    $model = $type;
-
-                    break;
-                }
-            }
+            $model = array_find(SourceParser::classNamesOf($property->getType()), fn ($type): bool => SourceParser::isModel($type));
 
             $properties[] = [
                 'name' => $property->getName(),
